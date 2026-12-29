@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nishan Acharya — Full Stack Developer</title>
-<meta name="description" content="Portfolio of Nishan Acharya — Computer Science engineer at KIIT building full-stack web platforms and machine learning tools. Based in Kathmandu, Nepal.">
+<title>Nishan Acharya — Android Developer</title>
+<meta name="description" content="Portfolio of Nishan Acharya — Computer Science engineer at KIIT building Android apps with Kotlin and Jetpack Compose, plus machine learning tools. Based in Kathmandu, Nepal.">
 <meta name="author" content="Nishan Acharya">
 <meta name="theme-color" content="#0e0e10">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nishan Acharya — Full Stack Developer">
-<meta property="og:description" content="I build impactful, user-centric software — from full-stack web platforms to machine learning tools.">
+<meta property="og:title" content="Nishan Acharya — Android Developer">
+<meta property="og:description" content="I build impactful, user-centric Android apps and machine learning tools.">
 <meta property="og:image" content="https://lh3.googleusercontent.com/a/ACg8ocLKOXHUWhZt9PaDb2lsvgqwjmHMe3Wi4V9iMWCNdUGF27s4nrk=s288-c-no">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e63946'/%3E%3Ctext x='32' y='44' font-family='[...]
@@ -222,7 +222,9 @@
     gap:48px;
     align-items:center;
   }
-  #home{ border-top:none; }
+  #home{ border-top:none; position:relative; overflow:hidden; }
+  #home > .hero{ position:relative; z-index:1; }
+  #heroCanvas{ position:absolute; inset:0; width:100%; height:100%; z-index:0; opacity:.7; pointer-events:none; }
   .hero-greet{ font-size:22px; color:var(--text-dim); font-weight:500; margin-bottom:8px; }
   .hero-name{
     font-family:'Inter', sans-serif;
@@ -232,6 +234,15 @@
     margin-bottom:14px;
   }
   .hero-name .accent{ color:var(--accent); }
+  .hero-name .ch{
+    display:inline-block; white-space:pre; transform-origin:bottom center;
+    animation:chIn .7s cubic-bezier(.2,.8,.2,1) backwards;
+    animation-delay:calc(var(--i) * 45ms + 250ms);
+  }
+  @keyframes chIn{
+    from{ opacity:0; transform:translateY(38px) rotateX(-80deg); }
+    to{ opacity:1; transform:none; }
+  }
   .hero-role{
     font-size:15.5px;
     font-weight:600;
@@ -278,9 +289,11 @@
   .stat span{ font-size:13px; color:var(--text-dim); }
 
   /* ---- hero visual ---- */
-  .hero-visual{ position:relative; height:460px; }
+  .hero-visual{ position:relative; height:460px; perspective:900px; }
   .profile-photo{
-    position:absolute; right:14%; top:50%; transform:translateY(-50%);
+    position:absolute; right:14%; top:50%;
+    transform:translateY(-50%) rotateY(calc(var(--px, 0) * 14deg)) rotateX(calc(var(--py, 0) * -14deg));
+    transition:transform .15s ease-out;
     width:260px; height:260px;
     border-radius:28px;
     z-index:0;
@@ -324,6 +337,8 @@
   .fc5{ bottom:10%; left:6%; animation-delay:2.4s; }
   .fc6{ bottom:6%; right:2%; animation-delay:3s; }
   .fc7{ top:52%; left:4%; animation-delay:.3s; z-index:1; }
+  .fc8{ top:17%; right:4%; animation-delay:.9s; }
+  .fc9{ top:56%; right:2%; animation-delay:1.5s; }
 
   @keyframes drift{
     0%,100%{ transform:translateY(0px); }
@@ -334,7 +349,13 @@
   section{ padding:88px clamp(24px, 6vw, 64px); border-top:1px solid var(--border-soft); scroll-margin-top:70px; }
   .sec-head{ text-align:center; margin-bottom:44px; }
   .sec-head .eyebrow{ margin-bottom:12px; }
-  .sec-title{ font-size:34px; font-weight:700; margin-bottom:12px;}
+  .sec-title{ font-size:34px; font-weight:700; margin-bottom:12px; position:relative; display:inline-block;}
+  .sec-title::after{
+    content:""; position:absolute; left:50%; bottom:-10px; height:3px; width:0;
+    border-radius:3px; background:var(--accent); transform:translateX(-50%);
+    transition:width .8s cubic-bezier(.2,.8,.2,1) .2s;
+  }
+  .sec-head.in .sec-title::after{ width:64px; }
   .sec-desc{ color:var(--text-dim); font-size:15px; line-height:1.5; max-width:520px; margin:0 auto; }
 
   /* ---------------- REVEAL ANIMATIONS ---------------- */
@@ -360,6 +381,9 @@
     border:1px solid var(--border);
     border-radius:16px;
     overflow:hidden;
+    position:relative;
+    transform-style:preserve-3d;
+    will-change:transform;
     transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
   }
   .p-card:hover{
@@ -367,6 +391,12 @@
     border-color:var(--accent);
     box-shadow:0 22px 44px -22px rgba(230,57,70,.35);
   }
+  .p-card::after{
+    content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(230,57,70,.16), transparent 60%);
+    opacity:0; transition:opacity .25s ease;
+  }
+  .p-card:hover::after{ opacity:1; }
   .p-thumb{
     height:190px;
     position:relative;
@@ -607,6 +637,7 @@
     .fc3{ left:12%; }
     .fc4{ right:2%; }
     .fc7{ left:2%; top:54%; }
+    .fc9{ top:62%; right:0%; }
   }
   @media (max-width: 600px){
     .topbar .eyebrow{ display:none; }
@@ -616,9 +647,13 @@
     .form-row{ grid-template-columns:1fr; }
     .hero-actions .btn{ width:100%; justify-content:center; }
     .fc7{ display:none; }
+    .fc9{ display:none; }
   }
 
   @media (prefers-reduced-motion: reduce){
+    .hero-name .ch{ animation:none; opacity:1; transform:none; }
+    #heroCanvas{ display:none; }
+    .profile-photo{ transform:translateY(-50%); transition:none; }
     .float-card{ animation:none; }
     .status-dot{ animation:none; }
     html{ scroll-behavior:auto; }
@@ -801,18 +836,19 @@
 
     <!-- ===== HERO ===== -->
     <section id="home">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
       <div class="hero">
         <div>
           <div class="hero-greet reveal" style="--d:.05s">Hi, I'm</div>
-          <h1 class="hero-name reveal" style="--d:.12s">Nishan <span class="accent">Acharya.</span></h1>
-          <div class="hero-role reveal" style="--d:.2s"><span id="typed">Full Stack Developer</span><span class="caret" aria-hidden="true"></span></div>
-          <p class="hero-sub reveal" style="--d:.28s">I build impactful, user-centric software — from full-stack web platforms to machine learning tools — with clean code and a lot of curiosity.</p>
+          <h1 class="hero-name" id="heroName">Nishan <span class="accent">Acharya.</span></h1>
+          <div class="hero-role reveal" style="--d:.2s"><span id="typed">Android Developer</span><span class="caret" aria-hidden="true"></span></div>
+          <p class="hero-sub reveal" style="--d:.28s">I build impactful, user-centric software — from Android apps with Kotlin and Jetpack Compose to machine learning tools — with clean code and a lot of curiosity.</p>
           <div class="hero-actions reveal" style="--d:.36s">
             <a href="#projects" class="btn btn-primary">View My Work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             <a href="#contact" class="btn btn-outline">Contact Me <i class="fa-regular fa-comment-dots" aria-hidden="true"></i></a>
           </div>
           <div class="stat-row reveal" style="--d:.44s">
-            <div class="stat"><b>2</b><span>Projects Built</span></div>
+            <div class="stat"><b>10</b><span>Projects Built</span></div>
             <div class="stat"><b>8+</b><span>Technologies</span></div>
             <div class="stat"><b>4</b><span>Languages Spoken</span></div>
           </div>
@@ -827,7 +863,9 @@
           <div class="float-card fc2"><div class="ic"><i class="fa-solid fa-flask" aria-hidden="true"></i></div>Flask</div>
           <div class="float-card fc3"><div class="ic"><i class="fa-brands fa-java" aria-hidden="true"></i></div>Java</div>
           <div class="float-card fc4"><div class="ic"><i class="fa-brands fa-js" aria-hidden="true"></i></div>JavaScript</div>
-          <div class="float-card fc7"><div class="ic"><i class="fa-brands fa-kotlin" aria-hidden="true"></i></div>Kotlin</div>
+          <div class="float-card fc7"><div class="ic ic-text">K</div>Kotlin</div>
+          <div class="float-card fc8"><div class="ic"><i class="fa-solid fa-file-code" aria-hidden="true"></i></div>XML</div>
+          <div class="float-card fc9"><div class="ic"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>Compose</div>
           <div class="float-card fc5"><div class="ic ic-text">C</div>C</div>
           <div class="float-card fc6"><div class="ic"><i class="fa-solid fa-drafting-compass" aria-hidden="true"></i></div>AutoCAD</div>
         </div>
@@ -875,6 +913,83 @@
             </div>
           </div>
         </div>
+
+          <div class="p-card reveal" style="--d:.05s">
+            <div class="p-thumb"><div class="p-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div></div>
+            <div class="p-body">
+              <h3>Task Manager</h3>
+              <p>A task manager built with Kotlin and Jetpack Compose. Tasks are saved with file handling, so each phone keeps its own list.</p>
+              <div class="tags">
+                <span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">File Handling</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-card reveal" style="--d:.14s">
+            <div class="p-thumb"><div class="p-icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></div></div>
+            <div class="p-body">
+              <h3>ChatApp</h3>
+              <p>An anonymous chat app built with Kotlin and Jetpack Compose and powered by Firebase. Set your profile once, then see every user who is online.</p>
+              <div class="tags">
+                <span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Firebase</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-card reveal" style="--d:.23s">
+            <div class="p-thumb"><div class="p-icon"><i class="fa-solid fa-hashtag" aria-hidden="true"></i></div></div>
+            <div class="p-body">
+              <h3>TicTacToe</h3>
+              <p>A Tic-Tac-Toe game built with Kotlin and Jetpack Compose. Two people can play, and there is an AI opponent too.</p>
+              <div class="tags">
+                <span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">AI</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-card reveal" style="--d:.05s">
+            <div class="p-thumb"><div class="p-icon"><i class="fa-solid fa-calculator" aria-hidden="true"></i></div></div>
+            <div class="p-body">
+              <h3>Calculator</h3>
+              <p>A scientific calculator built with Kotlin and XML, before I learned Compose. I rebuilt the flawed version from my internship into one that works.</p>
+              <div class="tags">
+                <span class="tag">Kotlin</span><span class="tag">XML</span><span class="tag">Android</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-card reveal" style="--d:.14s">
+            <div class="p-thumb"><div class="p-icon"><i class="fa-solid fa-newspaper" aria-hidden="true"></i></div></div>
+            <div class="p-body">
+              <h3>NewsApp</h3>
+              <p>A news posting app built with Kotlin and Jetpack Compose. Anyone can post news and delete their own posts, like a blog site.</p>
+              <div class="tags">
+                <span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Android</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-card reveal" style="--d:.23s">
+            <div class="p-thumb"><div class="p-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></div></div>
+            <div class="p-body">
+              <h3>Visiting Card</h3>
+              <p>A card maker built with Kotlin and Jetpack Compose. Type your details, tap the card, and save it as a JPEG or share it.</p>
+              <div class="tags">
+                <span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">JPEG Export</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-card reveal" style="--d:.05s">
+            <div class="p-thumb"><div class="p-icon"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i></div></div>
+            <div class="p-body">
+              <h3>EggTimer</h3>
+              <p>An egg timer built with Kotlin and Jetpack Compose. It times an egg in four different ways.</p>
+              <div class="tags">
+                <span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Timer</span>
+              </div>
+            </div>
+          </div>
       </div>
     </section>
 
@@ -897,10 +1012,10 @@
         </div>
         <div class="about-text reveal" style="--d:.14s">
           <h3>Motivated builder, curious by default.</h3>
-          <p>I'm a Computer Science undergraduate at KIIT with hands-on experience across web development and machine learning. I like turning ideas into working software — whether that's a classroom platform, a lightweight NLP tool, or a UI built for real users.</p>
+          <p>I'm a Computer Science undergraduate at KIIT with hands-on experience in Android development with Kotlin and Jetpack Compose, plus web development and machine learning. I like turning ideas into working software — whether that's a classroom platform, an Android app, or a lightweight NLP tool.</p>
           <p>I'm looking for opportunities to apply my technical skills in software engineering and build impactful, user-centric solutions.</p>
           <div class="interest-pills">
-            <span>Web Development</span><span>Machine Learning</span><span>UI/UX Design</span>
+            <span>Android Development</span><span>Machine Learning</span><span>UI/UX Design</span>
           </div>
         </div>
       </div>
@@ -921,9 +1036,9 @@
           </div>
         </div>
         <div class="skill-card reveal" style="--d:.14s">
-          <h4><i class="fa-solid fa-globe" aria-hidden="true"></i> Web & Frameworks</h4>
+          <h4><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Android & Web</h4>
           <div class="chip-wrap">
-            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Flask</span>
+            <span class="chip">Jetpack Compose</span><span class="chip">XML</span><span class="chip">Firebase</span><span class="chip">Flask</span><span class="chip">HTML</span><span class="chip">CSS</span>
           </div>
         </div>
         <div class="skill-card reveal" style="--d:.23s">
@@ -1106,7 +1221,7 @@
     toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
     const typedEl = document.getElementById('typed');
-    const roles = ['Full Stack Developer', 'Machine Learning Enthusiast', 'Problem Solver'];
+    const roles = ['Android Developer', 'Jetpack Compose Builder', 'Machine Learning Enthusiast', 'Problem Solver'];
     let roleIndex = 0;
     function typeLoop(){
       const current = roles[roleIndex];
@@ -1160,6 +1275,146 @@
       formStatus.textContent = 'Thanks! Your message is ready to be sent.';
       contactForm.reset();
     });
+  </script>
+
+  <script>
+  /* 3D tilt on cards, hero photo parallax, particle network canvas */
+  (function(){
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll('.p-card').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        if (reduce || e.pointerType === 'touch') return;
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5;
+        const y = (e.clientY - r.top) / r.height - .5;
+        card.style.transform = `perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`;
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    });
+
+    const hero = document.getElementById('home');
+    const visual = document.querySelector('.hero-visual');
+    if (hero && visual && !reduce){
+      hero.addEventListener('pointermove', e => {
+        const r = hero.getBoundingClientRect();
+        visual.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+        visual.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+      });
+      hero.addEventListener('pointerleave', () => {
+        visual.style.setProperty('--px', 0);
+        visual.style.setProperty('--py', 0);
+      });
+    }
+
+    const canvas = document.getElementById('heroCanvas');
+    if (!canvas || reduce || !canvas.getContext) return;
+    const ctx = canvas.getContext('2d');
+    const mouse = { x: -999, y: -999 };
+    let w = 0, h = 0, pts = [];
+
+    function size(){
+      const r = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = r.width; h = r.height;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.min(70, Math.round(w * h / 14000));
+      pts = Array.from({ length: n }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
+        z: Math.random() * .8 + .4
+      }));
+    }
+
+    function draw(){
+      ctx.clearRect(0, 0, w, h);
+      for (const p of pts){
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        const dx = p.x - mouse.x, dy = p.y - mouse.y;
+        if (dx*dx + dy*dy < 14000){ p.x += dx * .008; p.y += dy * .008; }
+      }
+      for (let i = 0; i < pts.length; i++){
+        for (let j = i + 1; j < pts.length; j++){
+          const a = pts[i], b = pts[j];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < 120){
+            ctx.strokeStyle = `rgba(230,57,70,${(1 - d / 120) * .28})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+      }
+      for (const p of pts){
+        ctx.fillStyle = `rgba(244,244,246,${.35 * p.z})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 1.4 * p.z, 0, Math.PI * 2); ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+
+    hero.addEventListener('pointermove', e => {
+      const r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+    });
+    hero.addEventListener('pointerleave', () => { mouse.x = -999; mouse.y = -999; });
+    if (window.ResizeObserver) new ResizeObserver(size).observe(canvas);
+    else window.addEventListener('resize', size);
+    size(); draw();
+
+    /* magnetic buttons */
+    document.querySelectorAll('.btn, .cv-btn').forEach(b => {
+      if (reduce) return;
+      b.addEventListener('pointermove', e => {
+        if (e.pointerType === 'touch') return;
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${(e.clientX - r.left - r.width/2) * .22}px, ${(e.clientY - r.top - r.height/2) * .3}px)`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+    });
+
+    /* hero name: 3D flip-in letters */
+    const nameEl = document.getElementById('heroName');
+    if (nameEl && !reduce){
+      let i = 0;
+      const split = node => [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3){
+          const frag = document.createDocumentFragment();
+          [...n.textContent].forEach(c => {
+            const s = document.createElement('span');
+            s.className = 'ch'; s.textContent = c; s.style.setProperty('--i', i++);
+            frag.appendChild(s);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) split(n);
+      });
+      split(nameEl);
+    }
+
+    /* stat count-up */
+    const stats = document.querySelectorAll('.stat b');
+    if (stats.length && !reduce && window.IntersectionObserver){
+      const done = new WeakSet();
+      const io = new IntersectionObserver(entries => entries.forEach(en => {
+        if (!en.isIntersecting || done.has(en.target)) return;
+        done.add(en.target);
+        const el = en.target;
+        const m = el.textContent.trim().match(/^(\d+)(.*)$/);
+        if (!m) return;
+        const target = +m[1], suffix = m[2], t0 = performance.now();
+        const step = now => {
+          const p = Math.min((now - t0) / 1100, 1);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }), { threshold: .6 });
+      stats.forEach(s => io.observe(s));
+    }
+  })();
   </script>
 </body>
 </html>
